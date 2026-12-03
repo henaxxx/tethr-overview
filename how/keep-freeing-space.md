@@ -4,14 +4,11 @@
 
 Tethr Keep never removes a photo from the Photos library on trust.
 
-Photos are handled a year at a time, or a month at a time when a year is large, by the date they were taken.
+Keep groups the library by the year the photos were taken. Choose a whole year or individual items.
 
-1. **Copy.** The original goes to the owner's own drive. Once it is written, it is read back and compared with what was sent.
-2. **Make the lighter version.** The lighter copy is made from the original on the drive — not read again from iCloud.
-3. **Check everything again.** Before anything changes in Photos, every copy is read once more and compared with the record.
-   A photo that has been edited in Photos since it was copied is left out.
-4. **Swap in small batches.** For each small batch, "add the lighter version" and "take out the original" happen as one change to the Photos library.
-   So there is no moment when a photo is missing from Photos, and the 30 days in Recently Deleted stay as they are.
+1. **Copy.** Originals go to external storage, a paired NAS or Windows PC, or personal OneDrive. Keep encrypts originals on the iPhone before uploading to OneDrive; store the recovery key separately.
+2. **Check the copies.** Before changing Photos, Keep checks the saved originals. Photos that no longer match the record or can't be handled safely are left alone. A copy-only destination never changes the Photos library.
+3. **Make space.** On an eligible destination, choose whether to leave a lighter copy in Photos or remove the original without a replacement. When keeping a lighter copy, Keep makes it from the saved original. Keep does not empty Recently Deleted.
+4. **Bring originals back.** Keep reads the archived originals and adds them back to Photos when you choose to restore.
 
-Live Photos, RAW+JPEG pairs, edited photos and a few other kinds are left out for now: Keep does not touch them in Photos.
-The original comes back with one tap.
+Eligibility depends on the destination. A supported local APFS volume can be used to make space; other formats and direct SMB shares may only support copying. For a NAS or Windows PC, the paired storage agent checks the destination.

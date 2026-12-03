@@ -13,31 +13,33 @@ Tethered shooting, import, editing and photo management for iPhone and Mac.
 
 ## The system
 
-Three apps on one shared Swift core.
+Three apps on one shared Swift core. The descriptions below cover the current development builds, not just what's in the downloads.
 
 | | App | What it is for |
 |---|---|---|
-| iPhone | **Tethr** | Connect a camera, see each frame the moment it is taken, choose, develop the RAW, and put it into Photos. The iPhone records where you stood, so cameras without GPS still produce geotagged photographs. |
-| iPhone | **Tethr Keep** | Make room in the Photos library. Originals go to a drive you own, and are read back and compared byte for byte; only then does Photos keep a lighter copy. One tap brings the original back. |
-| Mac | **Tethr for Mac** | Shoot against a live view, import from the card, write the iPhone's location track into RAW files, and keep a catalog of which photo is where, and in how many copies, across drives and devices. |
+| iPhone | **Tethr** | Connect a supported camera by USB or Wi-Fi, see each frame as it is taken, and develop RAW photos without changing the originals. Browse a card and import photos and videos into Photos. The iPhone can record where you stood for cameras without GPS. |
+| iPhone | **Tethr Keep** | See what takes up space in Photos, year by year. Copy originals to a destination you choose, then keep lighter copies or remove the originals from Photos once the destination and copies have been verified. Bring back the originals when you need them. |
+| Mac | **Tethr for Mac** | Shoot, import, develop and write the iPhone's location track into RAW files. In Warehouse, see which files are where and which copies have been verified. Connect storage locations to make the Mac handle imports, backups and moves. |
 
-What stays out on purpose: no accounts, no analytics, no advertising. The catalog lives on your own devices and in your own iCloud.
+The iPhone apps require iOS 17 or later; the Mac app requires macOS 26 or later. There is no Tethr account, analytics or advertising. The Warehouse catalog stays on your devices and in your own iCloud; Keep does not use it.
 
-## Where it stands — 2026-11-19
+## Where it stands — 2026-12-03
 
 | | |
 |---|---|
-| **Tethr for Mac** | Version 1.1 is public: notarised by Apple and downloadable from the site. It covers shooting and import. The catalog and photo management are working in development builds and are not in 1.1. |
-| **Tethr (iPhone)** | Tested through TestFlight; the last uploaded build is from 2026-09-15. Version 1.0 is being finished and has not been submitted to the App Store yet. |
-| **Tethr Keep** | Became its own app on 2026-11-19. First run on a real iPhone the same day: it surveyed a 52 GB library in about 45 seconds and showed the space each year takes. Not released. |
-| **Cameras** | Nikon D300: tested end to end. Canon EOS 8000D: driver written and checked against the camera, retest inside the app next. Other PTP cameras should browse, preview and import; remote control depends on each maker's own commands. |
+| **Tethr for Mac** | The public download is still version 1.1, notarised by Apple. It covers shooting and import. Warehouse and Studio Network are in development builds, not that download. |
+| **Tethr (iPhone)** | The latest confirmed TestFlight upload is from 2026-09-15; 1.0 has not been submitted. The development build adds video browsing, playback and import, and a reworked Develop screen with a camera-matched starting look, curves, colour controls and straightening. |
+| **Tethr Keep** | A separate iPhone app in development, with a year-by-year home screen, selection for a whole year or individual items, and progress by step. It can copy to external storage, a paired NAS or Windows PC, or personal OneDrive. Not every destination can be used to make space. |
+| **Cameras** | Nikon D300 and Canon EOS 8000D have dedicated drivers. Still shooting and USB video workflows have been tested on a real 8000D with the iPhone app. The app also supports PTP/IP over Wi-Fi on compatible cameras. Other PTP cameras can fall back to browse, preview and import where supported; tethered controls depend on the model and connection. |
 
 ## Screens
 
-| | | |
-|---|---|---|
-| ![Shooting on iPhone](screens/phone-capture.jpg) | ![Developing a RAW on iPhone](screens/phone-develop.jpg) | ![Photo map on iPhone](screens/phone-map.jpg) |
-| Shooting | Developing a RAW | Where each frame was taken |
+Current development builds, shown with sample data.
+
+| | | | |
+|---|---|---|---|
+| ![Shooting on iPhone](screens/phone-capture.jpg) | ![Editing on iPhone](screens/phone-develop.jpg) | ![Photo map on iPhone](screens/phone-map.jpg) | ![Browsing the Photos library by year in Tethr Keep](screens/keep-home.jpg) |
+| Shooting | Develop | Photo map | Tethr Keep |
 
 ![Shooting on Mac](screens/mac-capture.jpg)
 ![Developing on Mac](screens/mac-develop.jpg)
@@ -45,39 +47,42 @@ What stays out on purpose: no accounts, no analytics, no advertising. The catalo
 ## By the numbers
 
 <!-- stats:start -->
-Counted from the private repository on 2026-11-19.
+Counted from the private repository on 2026-12-03.
 
 | | |
 |---|---|
-| Development since | 2026-09-12 (69 days) |
-| Commits | 507 across all branches, 426 on `main`, on 32 separate days ¹ |
-| Swift | 393 files, 117,680 lines (tests included) |
-| Shared core | 57,880 lines |
-| Mac app | 25,000 lines |
-| iPhone: Tethr | 21,598 lines |
-| iPhone: Tethr Keep | 9,239 lines |
+| Development since | 2026-09-12 (82 days) |
+| Commits | 820 across available project branches, 685 on `main`, on 45 separate days ¹ |
+| Swift | 446 files, 132,411 lines (tests included) |
+| Shared core | 63,925 lines |
+| Mac app | 25,402 lines |
+| iPhone: Tethr | 25,857 lines |
+| iPhone: Tethr Keep | 12,255 lines |
 | Hardware probe app | 3,928 lines |
-| Tests | 826 run · 822 passed · 4 skipped · 0 failed (shared core 792, Mac 34) ² |
+| Other Swift files | 1,044 lines |
+| Tests | 979 run · 964 passed · 14 skipped · 1 failed (shared core 933, Mac 46) ² |
 
-¹ 3,151 automatic checkpoint commits made by coding-agent tools are not counted.
-² `swift test` on the shared core and the Mac app, 2026-11-19. The two iPhone apps have no unit tests of their own yet; their logic lives in the shared core.
+¹ Counts distinct commits reachable from the available project branches, excluding the separate status-board history and local tool checkpoints.
+² Local Swift test run on 2026-12-03. The failure was in a shared-core camera request ordering test. The iPhone apps and storage agent were not part of this run.
 
 ### Commits per week
 
-Across all branches, checkpoints excluded.
+Across the same branches, grouped by commit date (ISO weeks).
 
 ```
 2026-W37  █ 7
 2026-W38  ████████████ 92
-2026-W39  █████ 36
+2026-W39  ████ 34
 2026-W40  ████████████████████████████ 216
 2026-W41  ████ 29
 2026-W42  █ 2
 2026-W43  ██████ 44
 2026-W44  · 0
 2026-W45  · 0
-2026-W46  ██ 14
-2026-W47  █████████ 67  (this week)
+2026-W46  █ 10
+2026-W47  █████████████████ 130
+2026-W48  ██████████████████ 141
+2026-W49  ███████████████ 115  (this week)
 ```
 <!-- stats:end -->
 
