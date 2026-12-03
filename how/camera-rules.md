@@ -13,6 +13,8 @@ A camera saying it supports a command is not enough. If Tethr has not tried it o
 The driver is chosen from the identity the camera reports. When no driver matches, or more than one does,
 Tethr falls back to a basic mode — browse, preview, import — and sends nothing that could leave the camera stuck.
 
+There are dedicated drivers for the **Nikon D300** and **Canon EOS 8000D**. What you can do also depends on how the camera is connected. For example, the iPhone app can start or stop video recording on the 8000D over USB; a Wi-Fi connection does not offer that control.
+
 ## Two rules from the Nikon D300
 
 - **Busy means wait, never a different command.** When shooting without writing to the card and the camera answers "busy",
